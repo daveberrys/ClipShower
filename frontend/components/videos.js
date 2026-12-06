@@ -1,62 +1,46 @@
 import { LitElement, html } from "lit";
+import { get_videos } from "../lib/api.js";
+
+function format_size(bytes) {
+    const units = ["B", "KB", "MB", "GB"];
+    let i = 0;
+
+    while (bytes >= 1024 && i < units.length - 1) {
+        bytes /= 1024;
+        i++;
+    }
+
+    return `${bytes.toFixed(i === 0 ? 0 : 1)} ${units[i]}`;
+}
 
 export default class Videos extends LitElement {
-    createRenderRoot() {
-        return this;
+    createRenderRoot() { return this; }
+    static properties = {
+        videos: { state: true },
+    }
+
+    async _get_videos() {
+        this.videos = await get_videos()
+    }
+
+    connectedCallback() {
+        super.connectedCallback();
+        this._get_videos()
     }
 
     render() {
         return html`
             <div class="main">
-                <article>
-                    <h4>Video Here</h4>
-                    <section>
-                        <span>12/12/2026</span>
-                        <span>69MB</span>
-                    </section>
-                </article>
-                <article>
-                    <h4>Video Here</h4>
-                    <section>
-                        <span>12/12/2026</span>
-                        <span>69MB</span>
-                    </section>
-                </article>
-                <article>
-                    <h4>Video Here</h4>
-                    <section>
-                        <span>12/12/2026</span>
-                        <span>69MB</span>
-                    </section>
-                </article>
-                <article>
-                    <h4>Video Here</h4>
-                    <section>
-                        <span>12/12/2026</span>
-                        <span>69MB</span>
-                    </section>
-                </article>
-                <article>
-                    <h4>Video Here</h4>
-                    <section>
-                        <span>12/12/2026</span>
-                        <span>69MB</span>
-                    </section>
-                </article>
-                <article>
-                    <h4>Video Here</h4>
-                    <section>
-                        <span>12/12/2026</span>
-                        <span>69MB</span>
-                    </section>
-                </article>
-                <article>
-                    <h4>Video Here</h4>
-                    <section>
-                        <span>12/12/2026</span>
-                        <span>69MB</span>
-                    </section>
-                </article>
+                ${(this.videos ?? []).map((video) => html`
+                    <article>
+                        <h4>${video.name}</h4>
+                        <section>
+                            <span>${new Date(video.date).toLocaleDateString()}</span>
+                            -
+                            <span>${format_size(video.size)}</span>
+                        </section>
+                    </article>
+                `)}
             </div>
             
             <style>
