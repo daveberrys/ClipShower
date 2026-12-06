@@ -163,4 +163,4 @@ def spa_catch_all(page_path):
     return f.Response(_render_page(), mimetype="text/html")
 
 if __name__ == "__main__":
-    app.run(debug=True, port=25477)
+    app.run(debug=True, port=25477, host="0.0.0.0")
