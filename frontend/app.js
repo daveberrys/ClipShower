@@ -15,7 +15,13 @@ async function load_page() {
         const module = await import(page_module_url);
         const page_class = module.default;
 
-        customElements.define("lit-page", page_class);
+        class BeerCssPage extends page_class {
+            createRenderRoot() {
+                return this;
+            }
+        }
+
+        customElements.define("lit-page", BeerCssPage);
         render(document.createElement("lit-page"), app);
     } catch (error) {
         console.error("Failed to load page:", error);

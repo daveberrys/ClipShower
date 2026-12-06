@@ -3,26 +3,13 @@ import pathlib
 import os
 
 import flask as f
-from database.ex import db
-from database import models  # makes sure the tables get registered
-from dbcall import bp
+from api import bp
 
 BASE_DIR = pathlib.Path(__file__).resolve().parent.parent
 FRONTEND_DIR = BASE_DIR / "frontend"
 PAGES_DIR = FRONTEND_DIR / "pages"
 
 app = f.Flask(__name__, static_folder=str(FRONTEND_DIR), static_url_path="/static")
-app.config["SQLALCHEMY_DATABASE_URI"] = (
-    f"sqlite:///{os.path.join(BASE_DIR, 'instance', 'flaskislit.sqlite')}"
-)
-db.init_app(app)
-
-instance_dir = BASE_DIR / "instance"
-instance_dir.mkdir(exist_ok=True)
-
-with app.app_context():
-    db.create_all()
-
 app.register_blueprint(bp)
 
 def build_routes(pages_dir):
