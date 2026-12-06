@@ -64,7 +64,11 @@ def video_dimensions(path_str):
 def get_videos():
     videos = []
     for path in VIDEOS_DIR.iterdir():
+        path_stringify = str(path)
         if not path.is_file():
+            continue
+
+        if not path_stringify.endswith(".mp4") and not path_stringify.endswith(".webm"):
             continue
 
         videos.append(video_info(path))
