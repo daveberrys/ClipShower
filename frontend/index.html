@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlaskIsLIT</title>
+
+    <!--
+        This import map tells the browser where the "lit" import lives,
+        so every page file can just do: import { html } from "lit"
+    -->
+    <script type="importmap">
+        {
+            "imports": {
+                "lit": "https://esm.sh/lit@3",
+                "lit-html": "https://esm.sh/lit-html@3"
+            }
+        }
+    </script>
+
+    <style>
+        /* global styles shared by every page */
+        :root {
+            --bg: #1a1b26;
+            --fg: #c0caf5;
+            --accent: #7aa2f7;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--fg);
+        }
+
+        #app {
+            max-width: 48rem;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Flask writes the url -> page map into window.PAGES -->
+    <script src="/routes.js"></script>
+
+    <!-- the router renders the current page in here -->
+    <div id="app"></div>
+
+    <script type="module" src="/static/app.js"></script>
+</body>
+</html>
