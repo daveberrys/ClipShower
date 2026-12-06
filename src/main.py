@@ -1,4 +1,5 @@
 import json
+import os
 import pathlib
 from datetime import datetime
 
@@ -163,4 +164,6 @@ def spa_catch_all(page_path):
     return f.Response(_render_page(), mimetype="text/html")
 
 if __name__ == "__main__":
-    app.run(debug=True, port=25477, host="0.0.0.0")
+    debug = os.environ.get("FLASK_DEBUG", "1") not in ("0", "false", "False")
+    port = int(os.environ.get("PORT", "25477"))
+    app.run(debug=debug, port=port, host="0.0.0.0")

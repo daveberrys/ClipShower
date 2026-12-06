@@ -1,0 +1,11 @@
+services:
+  clipshower:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "25477:25477"
+    environment:
+      FLASK_DEBUG: "0"
+      PORT: "25477"
+    volumes:
+      - ./videos:/app/videos
