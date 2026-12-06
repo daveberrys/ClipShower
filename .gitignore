@@ -4,3 +4,4 @@ __pycache__
 instance
 videos/*
 !videos/README.md
+!videos/comp.sh
