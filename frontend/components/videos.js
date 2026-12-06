@@ -8,7 +8,6 @@ export default class Videos extends LitElement {
     render() {
         return html`
             <div class="main">
-                <div style="opacity: 0;">.</div>
                 <article>
                     <h4>Video Here</h4>
                     <section>
