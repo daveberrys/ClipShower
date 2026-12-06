@@ -1,5 +1,5 @@
 export function video_url(name) {
-    return `/api/get_video?video_file=${encodeURIComponent(name)}`;
+    return `/videos/${encodeURIComponent(name)}`;
 }
 
 export async function get_videos() {
