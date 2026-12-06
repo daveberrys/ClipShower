@@ -9,7 +9,7 @@ Another way to share your clips to the interwebs.
 - Git
 
 ```bash
-git clone https://git.blueson.tech/daveberrys/clipshower/
+git clone https://git.blueson.tech/daveberry/clipshower/
 cd clipshower
 python -m venv venv
 venv/bin/pip install -r requirements.txt
