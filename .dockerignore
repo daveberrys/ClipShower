@@ -5,6 +5,5 @@ __pycache__
 *.pyc
 videos/*
 !videos/README.md
-node_modules
 README.md
 LICENSE
