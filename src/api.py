@@ -10,7 +10,6 @@ bp = Blueprint("api", __name__)
 
 BASE_DIR = pathlib.Path(__file__).resolve().parent.parent
 VIDEOS_DIR = BASE_DIR / "videos"
-THUMBNAILS_DIR = BASE_DIR / "thumbnails"
 FILENAME_DATE_FORMAT = "%Y-%m-%d_%H-%M-%S"
 
 def find_video(name):
@@ -56,7 +55,7 @@ def video_dimensions(path_str):
         streams = json.loads(result.stdout).get("streams") or []
         if streams:
             return int(streams[0]["width"]), int(streams[0]["height"])
-    except (subprocess.CalledProcessError, ValueError, KeyError):
+    except (OSError, subprocess.CalledProcessError, ValueError, KeyError):
         pass
 
     return None
@@ -88,28 +87,3 @@ def serve_video(video_file):
 
     return send_from_directory(str(VIDEOS_DIR), video_file, conditional=True)
 
-@bp.get("/thumbnails/<stem>.jpg")
-def get_thumbnail(stem):
-    video = find_video(f"{stem}.mp4")
-    if video is None:
-        abort(404)
-
-    thumbnail = THUMBNAILS_DIR / f"{stem}.jpg"
-    if not thumbnail.is_file():
-        THUMBNAILS_DIR.mkdir(parents=True, exist_ok=True)
-        subprocess.run(
-            [
-                "ffmpeg",
-                "-y",
-                "-loglevel", "error",
-                "-i", str(video),
-                "-frames:v", "1",
-                "-vf", "scale=1200:-2",
-                str(thumbnail),
-            ],
-            check=True,
-        )
-
-    return send_from_directory(
-        str(THUMBNAILS_DIR), thumbnail.name, mimetype="image/jpeg"
-    )

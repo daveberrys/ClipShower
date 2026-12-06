@@ -86,13 +86,13 @@ def _social_meta():
         "api.serve_video", video_file=video_path.name, _external=True
     )
     thumbnail_src = f.url_for(
-        "api.get_thumbnail", stem=video_path.stem, _external=True
+        "static", filename="assets/og-default.png", _external=True
     )
     embed_src = f.url_for("embed", video=video_path.name, _external=True)
 
     width, height = video_dimensions(str(video_path)) or (1280, 720)
     thumbnail_width = 1200
-    thumbnail_height = max(2, round(height * thumbnail_width / width / 2) * 2)
+    thumbnail_height = 630
 
     tags = [
         f'<meta property="og:title" content="{title}">',
