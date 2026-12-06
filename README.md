@@ -31,7 +31,7 @@ Frontend was used with Lit and pure Javascript. Since Lit is just a library, you
 ### Why this over Medal?
 Privacy and control. Instead of Electron being in your ass forever (which Medal uses, by the way), you can use OBS with Replay Buffer to clip your games, dumb displays, and etc. And since Medal is **only** for Windows, this give you an advantage.
 
-## Why is loading so slow?
+### Why is loading so slow?
 Because you didn't compress your video! Go to [@video/](video/), and run `bash comp.sh <your_video_here>`. It'll compress just under 20mb. If your video is too big, your video will be terrible quality and will be VERY slow. But if it's small, you're fine.
 
 ## Example?
