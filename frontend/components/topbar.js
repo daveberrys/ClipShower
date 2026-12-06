@@ -9,7 +9,7 @@ export default class Topbar extends LitElement {
         return html`
             <article class="tp">
                 <h3>ClipShower</h3>
-                <button><i>add</i> Upload a clip</button>
+                <!--<button><i>add</i> Upload a clip</button>-->
             </article>
             
             <style>

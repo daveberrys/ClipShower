@@ -1,7 +1,7 @@
 import pathlib
 from datetime import datetime
 
-from flask import Blueprint, jsonify
+from flask import Blueprint, jsonify, request, send_from_directory
 
 bp = Blueprint("api", __name__)
 
@@ -31,3 +31,11 @@ def get_videos():
 
     videos.sort(key=lambda video: video["date"], reverse=True)
     return jsonify(videos)
+
+@bp.get("/api/get_video")
+def get_video():
+    video_file = request.args.get("video_file")
+    if not video_file:
+        return jsonify({"error": "video_file is required"}), 400
+
+    return send_from_directory(str(VIDEOS_DIR), video_file, conditional=True)

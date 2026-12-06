@@ -1,6 +1,7 @@
 import { LitElement, html } from "lit";
 import { get_videos } from "../lib/api.js";
 import { format_size } from "../lib/format.js";
+import "./dialog/video_view.js";
 
 export default class Videos extends LitElement {
     createRenderRoot() { return this; }
@@ -12,6 +13,10 @@ export default class Videos extends LitElement {
         this.videos = await get_videos()
     }
 
+    _open_video(video) {
+        this.querySelector("cus-videoview").open(video);
+    }
+
     connectedCallback() {
         super.connectedCallback();
         this._get_videos()
@@ -21,7 +26,7 @@ export default class Videos extends LitElement {
         return html`
             <div class="main">
                 ${(this.videos ?? []).map((video) => html`
-                    <article>
+                    <article @click=${() => this._open_video(video)}>
                         <h4>${video.name}</h4>
                         <section>
                             <span>${new Date(video.date).toLocaleDateString()}</span>
@@ -31,7 +36,9 @@ export default class Videos extends LitElement {
                     </article>
                 `)}
             </div>
-            
+
+            <cus-videoview></cus-videoview>
+
             <style>
                 cus-videos .main {
                     display: flex;
@@ -49,6 +56,7 @@ export default class Videos extends LitElement {
                         display: flex;
                         flex-direction: column;
                         width: 100%;
+                        cursor: pointer;
 
                         section {
                             display: flex;
