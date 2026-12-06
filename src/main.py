@@ -55,4 +55,4 @@ def spa_catch_all(page_path):
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True, port=25477)
