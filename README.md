@@ -11,20 +11,20 @@ Another way to share your clips to the interwebs.
 ## Setting up
 Setting up the server for the first time? Ppft, easy! A baby could do this! Probably.. Anyways, here's the commands. Just copy and paste, I guess.
 
+### Docker (reccomended)
+```bash
+git clone https://git.blueson.tech/daveberry/ClipShower/
+cd ClipShower
+docker compose up -d
+```
+
 ### Pure Python
 ```bash
-git clone https://git.blueson.tech/daveberry/clipshower/
-cd clipshower
+git clone https://git.blueson.tech/daveberry/ClipShower/
+cd ClipShower
 python -m venv venv
 venv/bin/pip install -r requirements.txt
 venv/bin/python src/main.py
-```
-
-### Docker
-```bash
-git clone https://git.blueson.tech/daveberry/clipshower/
-cd clipshower
-docker compose up -d
 ```
 
 And then just visit [localhost:25477](http://localhost:25477) to find there's nothing because you haven't put a video in the `videos/` directory yet, lmao. Add videos in, they'll automatically pop up without you needing to restart. Niche, right? I know.
@@ -32,17 +32,17 @@ And then just visit [localhost:25477](http://localhost:25477) to find there's no
 ## Updating
 Updating so easy, you could cry! You must be in the same directory where you put your clips are, of course. Otherwise this won't work, dummy.
 
+### Docker
+```bash
+git pull
+docker compose up -d --build
+```
+
 ### Pure Python
 ```bash
 git pull
 venv/bin/pip install -r requirements.txt
 venv/bin/python src/main.py
-```
-
-### Docker
-```bash
-git pull
-docker compose up -d --build
 ```
 
 # Questions
